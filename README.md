@@ -2,7 +2,7 @@
 
 # NowPlaying9x
 
-An Android widget styled after the **Windows 98 CD Player**. It controls whatever is playing on your phone.
+An Android widget styled after the **Windows 9x CD Player**. It controls whatever is playing on your phone.
 
 <img src="docs/cdplayer1.png" width="420" alt="Widget 1">
 <img src="docs/cdplayer2.png" width="420" alt="Widget 2">

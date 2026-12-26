@@ -1,122 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:id="@+id/music_widget_layout"
-    android:theme="@style/Theme.MusicWidget"
-    android:background="?attr/widgetBackgroundColor"
-    android:paddingHorizontal="15dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="5dp">
-
-    <RelativeLayout
-        android:id="@+id/titleSection"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/musicThumbnail"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
-            android:background="@drawable/rounded_button"
-            android:clipToOutline="true"
-            android:contentDescription="Album artwork"
-            android:maxWidth="128px"
-            android:maxHeight="128px"/>
-
-        <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/musicThumbnail"
-            android:layout_centerVertical="true">
-
-            <TextView
-                android:id="@+id/titleText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:maxLines="2"
-                android:paddingHorizontal="10dp"
-                android:text="No media playing"
-                android:textColor="?attr/widgetTitleColor"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/subtitleText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/titleText"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:paddingHorizontal="10dp"
-                android:textColor="?attr/widgetTextColor"
-                android:textSize="13sp" />
-        </RelativeLayout>
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/titleSection"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:paddingTop="5dp">
-
-        <ImageButton
-            android:id="@+id/back_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_toLeftOf="@+id/play_button"
-            android:alpha="0.95"
-            android:background="@drawable/rounded_button"
-            android:contentDescription="Previous song button"
-            android:foregroundGravity="center"
-            android:paddingHorizontal="20dp"
-            android:src="@drawable/previous_icon" />
-
-        <ImageButton
-            android:id="@+id/play_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:alpha="0.95"
-            android:background="@drawable/rounded_button"
-            android:contentDescription="Play/pause button"
-            android:foregroundGravity="center"
-            android:paddingHorizontal="20dp"
-            android:src="@drawable/play_icon" />
-
-        <ImageButton
-            android:id="@+id/next_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_toRightOf="@+id/play_button"
-            android:background="@drawable/rounded_button"
-            android:contentDescription="Next song button"
-            android:foregroundGravity="center"
-            android:paddingHorizontal="20dp"
-            android:src="@drawable/next_icon"
-            android:alpha="0.95" />
-    </RelativeLayout>
-
-    <!-- Settings button -->
-    <ImageButton
-        android:id="@+id/settings_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentRight="true"
-        android:background="@android:color/transparent"
-        android:contentDescription="Next song button"
-        android:foregroundGravity="center"
-        android:src="@drawable/settings_icon"
-        android:alpha="0.2" />
-
-
-
-</RelativeLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/music_widget_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/w98_raised" android:padding="3dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="22dp" android:background="@drawable/w98_title" android:gravity="center_vertical" android:paddingHorizontal="3dp">
+<ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/w98_cd"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="4dp"><ImageView android:id="@+id/w98_caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="matrix" /></LinearLayout>
+<ImageView android:id="@+id/w98_min_box" android:layout_width="18dp" android:layout_height="16dp" android:layout_marginStart="2dp" android:background="@drawable/w98_raised" android:src="@drawable/w98_min" android:scaleType="center"/><ImageView android:id="@+id/settings_button" android:layout_width="18dp" android:layout_height="16dp" android:layout_marginStart="2dp" android:background="@drawable/w98_raised" android:src="@drawable/w98_max" android:scaleType="center"/><ImageView android:id="@+id/w98_close_box" android:layout_width="18dp" android:layout_height="16dp" android:layout_marginStart="2dp" android:background="@drawable/w98_raised" android:src="@drawable/w98_x" android:scaleType="center"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="6dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/musicThumbnail" android:layout_width="90dp" android:layout_height="90dp" android:background="#000000" android:scaleType="centerCrop" android:contentDescription="Album artwork"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="26dp" android:layout_marginBottom="4dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_lbl_artist" android:layout_width="44dp" android:layout_height="wrap_content" android:scaleType="matrix" />
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/w98_sunken" android:padding="3dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_artist" android:layout_width="0dp" android:layout_height="wrap_content" android:scaleType="matrix" android:layout_weight="1"/><TextView android:id="@+id/subtitleText" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<ImageView android:id="@+id/w98_drive1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="matrix" android:paddingHorizontal="3dp"/>
+<ImageView android:layout_width="16dp" android:layout_height="match_parent" android:background="@drawable/w98_raised" android:src="@drawable/w98_down" android:scaleType="center"/>
+</LinearLayout></LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="26dp" android:layout_marginBottom="4dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_lbl_track" android:layout_width="44dp" android:layout_height="wrap_content" android:scaleType="matrix" />
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/w98_sunken" android:padding="3dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_track" android:layout_width="0dp" android:layout_height="wrap_content" android:scaleType="matrix" android:layout_weight="1"/><TextView android:id="@+id/titleText" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<ImageView android:id="@+id/w98_drive2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="matrix" android:paddingHorizontal="3dp"/>
+<ImageView android:layout_width="16dp" android:layout_height="match_parent" android:background="@drawable/w98_raised" android:src="@drawable/w98_down" android:scaleType="center"/>
+</LinearLayout></LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<ImageButton android:id="@+id/back_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/w98_raised" android:src="@drawable/w98_prev" android:scaleType="center" android:padding="0dp" android:contentDescription="Previous"/>
+<ImageButton android:id="@+id/next_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/w98_raised" android:src="@drawable/w98_next" android:scaleType="center" android:padding="0dp" android:contentDescription="Next"/>
+<ImageButton android:id="@+id/play_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/w98_raised" android:src="@drawable/w98_play" android:scaleType="center" android:padding="0dp" android:contentDescription="Play/pause"/>
+<ImageButton android:id="@+id/w98_stop_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/w98_raised" android:src="@drawable/w98_stop" android:scaleType="center" android:padding="0dp" android:contentDescription="Stop"/>
+<ImageButton android:id="@+id/w98_rec_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/w98_raised" android:src="@drawable/w98_rec" android:scaleType="center" android:padding="0dp" android:contentDescription="Record"/>
+</LinearLayout>
+</LinearLayout></LinearLayout></LinearLayout></FrameLayout>

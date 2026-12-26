@@ -1,13 +1,32 @@
-# music-widget
-An Android music widget that works with any app. The widget listens for all music notifications and displays them in a Material You-themed interface.<br />
-**Requires**: Android 12
-## [Download the latest version](https://github.com/tylerswanson2/music-widget/releases/latest)
-## Screenshots
-### Dark mode
-<img src="https://user-images.githubusercontent.com/31103658/173401888-8f1326dc-e263-42fe-9973-3ffa3b374aa2.png" width="500" height="156" />
+# Music Widget Win98
 
-### Light mode
-<img src="https://user-images.githubusercontent.com/31103658/173401890-ec29f190-e62d-4232-b2f0-d988dbeda6de.png" width="500" height="156" />
+Widget de Android con la pinta del **CD Player de Windows 98**. Controla lo que esté sonando en cualquier app.
 
-### Settings
-<img src="https://user-images.githubusercontent.com/31103658/173401892-a04bfb10-901e-4bd8-8d86-b6ee0bf05479.png" width="270" height="600" />
+![Widget](docs/widget.png)
+
+## Qué hace
+- Carátula, artista y canción con texto pixelado
+- Anterior, siguiente, play/pausa y stop
+- El botón de maximizar abre los ajustes
+- Minimizar, cerrar y grabar son decorativos
+
+**Requiere Android 12 o superior.** Probado en un Samsung Galaxy A34 5G.
+
+## Instalación
+1. Descarga el APK desde Releases e instálalo.
+2. Abre la app y da acceso a las notificaciones. Si Android lo bloquea: info de la app, menú ⋮, "Permitir ajustes restringidos".
+3. Agrega el widget. Si se ve recortado, hazlo de dos filas de alto.
+
+En One UI las esquinas del widget pueden verse redondeadas: las recorta el launcher.
+
+## Captura
+<img src="docs/inicio.png" width="300" alt="Pantalla de inicio">
+
+## Créditos
+- Basado en [ex4dev/music-widget](https://github.com/ex4dev/music-widget). Todo el trabajo base es de sus autores.
+- Cambios de este fork (diciembre 2026): diseño Win98, texto pixelado, controles por teclas multimedia e icono.
+- Fuente [MS W98 UI](docs/fuente-MSW98UI.md): conversión de MS Sans Serif de Microsoft, por Lev Leontev y martyr.
+- El icono de CD y el estilo visual son de Windows 98, propiedad de Microsoft. Este proyecto no está afiliado a Microsoft.
+
+## Licencia
+El código está bajo [GPL-3.0](LICENSE), igual que el original. La fuente y el icono no son parte de esa licencia y pertenecen a sus dueños.

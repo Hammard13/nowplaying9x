@@ -8,6 +8,17 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+import android.media.AudioManager
+import android.media.session.MediaController
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
+import android.view.KeyEvent
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
@@ -24,6 +35,13 @@ class MusicWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context?, intent: Intent?) {
         super.onReceive(context, intent)
         if (intent == null || context == null) return
+        if (intent.action == "w98.MEDIA_KEY") {
+            val code = intent.getIntExtra("key", 0)
+            val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+            audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+            audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+            return
+        }
         if (intent.action != context.getString(R.string.widget_update_intent)) return
 
 
@@ -82,14 +100,24 @@ class MusicWidgetProvider : AppWidgetProvider() {
             updateData(context, largeView, noti, sharedPref, appWidgetId)
             updateData(context, xlView, noti, sharedPref, appWidgetId)
 
-            val viewMapping: Map<SizeF, RemoteViews> = mapOf(
-                SizeF(50f, 0f) to tinyView,
-                SizeF(130f, 0f) to smallView,
-                SizeF(200f, 0f) to mediumView,
-                SizeF(270f, 0f) to largeView,
-                SizeF(200f, 200f) to xlView,
-            )
-            val views = RemoteViews(viewMapping)
+            val views = largeView
+            views.setImageViewBitmap(R.id.w98_caption, pixelText(context, "CD Player", Color.WHITE, R.font.w98_bold))
+            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:"))
+            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:"))
+            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>"))
+            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>"))
+            val artist = noti?.extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() ?: ""
+            val track = noti?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
+                ?: if (sharedPref.getBoolean("permission_granted", false)) "No media playing" else "Tap to fix permissions"
+            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist))
+            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track))
+            views.setOnClickPendingIntent(R.id.back_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PREVIOUS))
+            views.setOnClickPendingIntent(R.id.next_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_NEXT))
+            views.setOnClickPendingIntent(R.id.play_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+            views.setOnClickPendingIntent(R.id.w98_stop_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_STOP))
+            val token = noti?.extras?.getParcelable<MediaSession.Token>(Notification.EXTRA_MEDIA_SESSION)
+            val playing = token != null && MediaController(context, token).playbackState?.state == PlaybackState.STATE_PLAYING
+            views.setImageViewResource(R.id.play_button, if (playing) R.drawable.w98_pause else R.drawable.w98_play)
 
 
 
@@ -110,6 +138,31 @@ class MusicWidgetProvider : AppWidgetProvider() {
                 // else Log.i("MW", "Notification received within 5 second of being cleared.")
             }, if (reduceStuttering) 2000 else 0)
         }
+    }
+
+    // Dibuja el texto sin suavizado al tamaño nativo (11 px) y lo agranda por un factor entero
+    private fun pixelText(context: Context, text: String, color: Int = Color.BLACK, font: Int = R.font.w98_regular): Bitmap {
+        val paint = Paint()
+        paint.isAntiAlias = false
+        paint.typeface = context.resources.getFont(font)
+        paint.textSize = 11f
+        paint.color = color
+        val clipped = text.take(48)
+        val metrics = paint.fontMetricsInt
+        val width = maxOf(1, ceil(paint.measureText(clipped)).toInt())
+        val height = metrics.bottom - metrics.top
+        val small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        Canvas(small).drawText(clipped, 0f, -metrics.top.toFloat(), paint)
+        val display = context.resources.displayMetrics
+        val factor = maxOf(2, (display.density * 1.2f).roundToInt())
+        val big = Bitmap.createScaledBitmap(small, width * factor, height * factor, false)
+        big.density = display.densityDpi
+        return big
+    }
+
+    private fun mediaKey(context: Context, code: Int): PendingIntent {
+        val intent = Intent(context, MusicWidgetProvider::class.java).setAction("w98.MEDIA_KEY").putExtra("key", code)
+        return PendingIntent.getBroadcast(context, code, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 
     fun updateData(context: Context?, views: RemoteViews, noti: Notification?, sharedPref: SharedPreferences, appWidgetId: Int) {
@@ -134,7 +187,6 @@ class MusicWidgetProvider : AppWidgetProvider() {
             return
         }
         // Rounded corners setting
-        if (sizeMin(views, 2)) views.setInt(R.id.musicThumbnail, "setBackgroundResource", if (roundedCorners) R.drawable.rounded_button else R.drawable.angular_button)
         // Settings icon setting
         if (sizeMin(views, 4)) views.setViewVisibility(R.id.settings_button, if (settingsIcon) View.VISIBLE else View.GONE)
 
@@ -285,7 +337,7 @@ class MusicWidgetProvider : AppWidgetProvider() {
     companion object {
         @JvmStatic
         fun isPaused(noti: Notification): Boolean {
-            for (action in noti.actions) {
+            for (action in noti.actions ?: emptyArray()) {
                 val actionTitle = action.title.toString().lowercase()
                 if (actionTitle.contains("play") && actionTitle != "don't play this") {
                     return true

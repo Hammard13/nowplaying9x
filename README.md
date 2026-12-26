@@ -1,4 +1,4 @@
-<p align="right">**English** | [Español](README.es.md)</p>
+**English** | [Español](README.es.md)
 
 # Music Widget Win98
 

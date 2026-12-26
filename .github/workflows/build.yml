@@ -7,6 +7,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 11}
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - run: echo $KS_B64 | base64 -d > $RUNNER_TEMP/np9x.jks
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+      - run: chmod +x gradlew && ./gradlew assembleRelease
+        env:
+          KS_FILE: ${{ runner.temp }}/np9x.jks
+          KS_PASS: ${{ secrets.KS_PASS }}
       - uses: actions/upload-artifact@v4
-        with: {name: apk, path: app/build/outputs/apk/debug/*.apk}
+        with: {name: apk, path: app/build/outputs/apk/release/*.apk}

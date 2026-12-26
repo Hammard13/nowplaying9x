@@ -4,6 +4,14 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("KS_FILE") ?: "missing.jks")
+            storePassword System.getenv("KS_PASS")
+            keyAlias "np9x"
+            keyPassword System.getenv("KS_PASS")
+        }
+    }
     compileSdk 31
 
     defaultConfig {
@@ -19,6 +27,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

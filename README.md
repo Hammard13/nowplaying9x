@@ -24,8 +24,6 @@ An Android widget styled after the **Windows 9x CD Player**. It controls whateve
 2. Open the app and grant notification access. If Android blocks it: app info, ⋮ menu, "Allow restricted settings".
 3. Add the widget. If it looks cut off, make it two rows tall.
 
-To update, uninstall the previous version first: each build is signed with a different debug key.
-
 On One UI the corners may look rounded, because the launcher clips them.
 
 <img src="docs/icon.png" width="140" alt="App icon">

@@ -24,8 +24,6 @@ Widget de Android con la pinta del **CD Player de Windows 9x**. Controla lo que 
 2. Abre la app y da acceso a las notificaciones. Si Android lo bloquea: info de la app, menú ⋮, "Permitir ajustes restringidos".
 3. Agrega el widget. Si se ve recortado, hazlo de dos filas de alto.
 
-Para actualizar, desinstala antes la versión anterior: cada compilación se firma con una llave de depuración distinta.
-
 En One UI las esquinas pueden verse redondeadas, porque el launcher las recorta.
 
 <img src="docs/icon.png" width="140" alt="Icono de la app">

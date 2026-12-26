@@ -33,6 +33,7 @@ On One UI the corners may look rounded, because the launcher clips them.
 ## Credits
 - Based on [ex4dev/music-widget](https://github.com/ex4dev/music-widget). All the base work belongs to its authors.
 - Changes in this fork (December 2026): Win98 design, pixelated text, media key controls and icon.
+- Built with help from [Claude](https://claude.ai) (Anthropic).
 - [MS W98 UI font](docs/fuente-MSW98UI.md): a conversion of Microsoft's MS Sans Serif, by Lev Leontev and martyr.
 - The CD icon and visual style come from Windows 98 and belong to Microsoft. This project is not affiliated with Microsoft.
 

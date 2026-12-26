@@ -33,6 +33,7 @@ En One UI las esquinas pueden verse redondeadas, porque el launcher las recorta.
 ## Créditos
 - Basado en [ex4dev/music-widget](https://github.com/ex4dev/music-widget). Todo el trabajo base es de sus autores.
 - Cambios de este fork (diciembre 2026): diseño Win98, texto pixelado, controles por teclas multimedia e icono.
+- Hecho con ayuda de [Claude](https://claude.ai) (Anthropic).
 - [Fuente MS W98 UI](docs/fuente-MSW98UI.md): conversión de MS Sans Serif de Microsoft, por Lev Leontev y martyr.
 - El icono de CD y el estilo visual vienen de Windows 98 y son de Microsoft. Este proyecto no está afiliado a Microsoft.
 

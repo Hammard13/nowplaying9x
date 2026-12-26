@@ -9,6 +9,7 @@ An Android widget styled after the **Windows 98 CD Player**. It controls whateve
 <img src="docs/shot3.png" width="420" alt="Widget 3">
 <img src="docs/shot4.png" width="420" alt="Widget 4">
 <img src="docs/shot5.png" width="420" alt="Widget 5">
+<img src="docs/shot6.png" width="420" alt="Widget 6">
 
 ## Features
 - Album art, artist and track with pixelated text

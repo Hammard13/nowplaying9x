@@ -9,6 +9,7 @@ Widget de Android con la pinta del **CD Player de Windows 98**. Controla lo que 
 <img src="docs/shot3.png" width="420" alt="Widget 3">
 <img src="docs/shot4.png" width="420" alt="Widget 4">
 <img src="docs/shot5.png" width="420" alt="Widget 5">
+<img src="docs/shot6.png" width="420" alt="Widget 6">
 
 ## Qué hace
 - Carátula, artista y canción con texto pixelado

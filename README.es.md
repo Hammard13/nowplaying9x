@@ -4,12 +4,12 @@
 
 Widget de Android con la pinta del **CD Player de Windows 98**. Controla lo que esté sonando en el teléfono.
 
-<img src="docs/widget1.png" width="420" alt="Widget 1">
-<img src="docs/widget2.png" width="420" alt="Widget 2">
-<img src="docs/widget3.png" width="420" alt="Widget 3">
-<img src="docs/widget4.png" width="420" alt="Widget 4">
-<img src="docs/widget5.png" width="420" alt="Widget 5">
-<img src="docs/widget6.png" width="420" alt="Widget 6">
+<img src="docs/cdplayer1.png" width="420" alt="Widget 1">
+<img src="docs/cdplayer2.png" width="420" alt="Widget 2">
+<img src="docs/cdplayer3.png" width="420" alt="Widget 3">
+<img src="docs/cdplayer4.png" width="420" alt="Widget 4">
+<img src="docs/cdplayer5.png" width="420" alt="Widget 5">
+<img src="docs/cdplayer6.png" width="420" alt="Widget 6">
 
 ## Qué hace
 - Carátula, artista y canción con texto pixelado

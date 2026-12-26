@@ -1,6 +1,6 @@
 [English](README.md) | **Español**
 
-# Music Widget Win98
+# NowPlaying9x
 
 Widget de Android con la pinta del **CD Player de Windows 98**. Controla lo que esté sonando en el teléfono.
 

@@ -1,6 +1,6 @@
 **English** | [Español](README.es.md)
 
-# Music Widget Win98
+# NowPlaying9x
 
 An Android widget styled after the **Windows 98 CD Player**. It controls whatever is playing on your phone.
 

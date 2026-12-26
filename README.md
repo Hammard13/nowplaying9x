@@ -1,32 +1,39 @@
+<p align="right">**English** | [Español](README.es.md)</p>
+
 # Music Widget Win98
 
-Widget de Android con la pinta del **CD Player de Windows 98**. Controla lo que esté sonando en cualquier app.
+An Android widget styled after the **Windows 98 CD Player**. It controls whatever is playing on your phone.
 
-![Widget](docs/widget.png)
+<img src="docs/shot1.png" width="420" alt="Widget 1">
+<img src="docs/shot2.png" width="420" alt="Widget 2">
+<img src="docs/shot3.png" width="420" alt="Widget 3">
+<img src="docs/shot4.png" width="420" alt="Widget 4">
+<img src="docs/shot5.png" width="420" alt="Widget 5">
 
-## Qué hace
-- Carátula, artista y canción con texto pixelado
-- Anterior, siguiente, play/pausa y stop
-- El botón de maximizar abre los ajustes
-- Minimizar, cerrar y grabar son decorativos
+## Features
+- Album art, artist and track with pixelated text
+- Previous, next, play/pause and stop buttons
+- The maximize button opens the settings
+- Minimize, close and record are decorative
 
-**Requiere Android 12 o superior.** Probado en un Samsung Galaxy A34 5G.
+## Installation
+**Requires Android 12 or newer.** Tested on a Samsung Galaxy A34 5G with Spotify and Resonous (a Navidrome client).
 
-## Instalación
-1. Descarga el APK desde Releases e instálalo.
-2. Abre la app y da acceso a las notificaciones. Si Android lo bloquea: info de la app, menú ⋮, "Permitir ajustes restringidos".
-3. Agrega el widget. Si se ve recortado, hazlo de dos filas de alto.
+1. Download the APK from [Releases](../../releases) and install it.
+2. Open the app and grant notification access. If Android blocks it: app info, ⋮ menu, "Allow restricted settings".
+3. Add the widget. If it looks cut off, make it two rows tall.
 
-En One UI las esquinas del widget pueden verse redondeadas: las recorta el launcher.
+To update, uninstall the previous version first: each build is signed with a different debug key.
 
-## Captura
-<img src="docs/inicio.png" width="300" alt="Pantalla de inicio">
+On One UI the corners may look rounded, because the launcher clips them.
 
-## Créditos
-- Basado en [ex4dev/music-widget](https://github.com/ex4dev/music-widget). Todo el trabajo base es de sus autores.
-- Cambios de este fork (diciembre 2026): diseño Win98, texto pixelado, controles por teclas multimedia e icono.
-- Fuente [MS W98 UI](docs/fuente-MSW98UI.md): conversión de MS Sans Serif de Microsoft, por Lev Leontev y martyr.
-- El icono de CD y el estilo visual son de Windows 98, propiedad de Microsoft. Este proyecto no está afiliado a Microsoft.
+<img src="docs/icon.png" width="140" alt="App icon">
 
-## Licencia
-El código está bajo [GPL-3.0](LICENSE), igual que el original. La fuente y el icono no son parte de esa licencia y pertenecen a sus dueños.
+## Credits
+- Based on [ex4dev/music-widget](https://github.com/ex4dev/music-widget). All the base work belongs to its authors.
+- Changes in this fork (December 2026): Win98 design, pixelated text, media key controls and icon.
+- [MS W98 UI font](docs/fuente-MSW98UI.md): a conversion of Microsoft's MS Sans Serif, by Lev Leontev and martyr.
+- The CD icon and visual style come from Windows 98 and belong to Microsoft. This project is not affiliated with Microsoft.
+
+## License
+The code is under [GPL-3.0](LICENSE), like the original. The font and icon are not covered by that license and belong to their owners.

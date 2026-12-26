@@ -117,7 +117,7 @@ class WidgetConfigActivity : AppCompatActivity() {
         reloadWidget()
 
         val toast = Toast(applicationContext)
-        toast.setText("Give permission to \"Music Widget\" to access notifications")
+        toast.setText("Give permission to \"NowPlaying9x\" to access notifications")
         toast.show()
 
     }

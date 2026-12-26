@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:paddingBottom="10dp"
         android:fontFamily="sans-serif-medium"
-        android:text="Music Widget"
+        android:text="NowPlaying9x"
         android:textColor="?attr/appTextColor"
         android:textSize="40sp" />
 

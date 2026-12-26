@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Music Widget</string>
+    <string name="app_name">NowPlaying9x</string>
 
     <string name="widget_update_intent">dev.ex4.android.musicwidget.UPDATE_MUSIC_WIDGET</string>
 

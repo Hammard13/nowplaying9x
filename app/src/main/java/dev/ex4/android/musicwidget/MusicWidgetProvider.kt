@@ -84,14 +84,16 @@ class MusicWidgetProvider : AppWidgetProvider() {
 
             val reduceStuttering = sharedPref.getBoolean("setting_reduce_stuttering_$appWidgetId", true)
 
-            val noti = latestNotification
-            val notiTime = latestTimestamp
+            // Al recargar desde ajustes no llega la notificación: usar la última conocida
+            val noti = latestNotification ?: MusicNotiListener.latestNotification
+            val notiTime = if (latestNotification != null) latestTimestamp else MusicNotiListener.latestTimestamp
+            val theme = sharedPref.getString("setting_theme_$appWidgetId", "win98")
 
             // Update layout
             val tinyView = RemoteViews(context.packageName, R.layout.music_widget_size_1)
             val smallView = RemoteViews(context.packageName, R.layout.music_widget_size_2)
             val mediumView = RemoteViews(context.packageName, R.layout.music_widget_size_3)
-            val largeView = RemoteViews(context.packageName, R.layout.music_widget) // Normal wide view (4x2, 5x2, etc)
+            val largeView = RemoteViews(context.packageName, if (theme == "xp") R.layout.music_widget_xp else R.layout.music_widget)
             val xlView = RemoteViews(context.packageName, R.layout.music_widget_size_5)
 
             updateData(context, tinyView, noti, sharedPref, appWidgetId)
@@ -101,16 +103,21 @@ class MusicWidgetProvider : AppWidgetProvider() {
             updateData(context, xlView, noti, sharedPref, appWidgetId)
 
             val views = largeView
-            views.setImageViewBitmap(R.id.w98_caption, pixelText(context, "CD Player", Color.WHITE, R.font.w98_bold))
-            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:"))
-            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:"))
-            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>"))
-            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>"))
+            // Tahoma solo para el tema XP
+            val body = if (theme == "xp") R.font.xp_tahoma else R.font.w98_regular
+            val title = if (theme == "xp") R.font.xp_tahoma_bold else R.font.w98_bold
+            if (theme != "xp") views.setInt(R.id.w98_titlebar, "setBackgroundResource",
+                if (theme == "wine") R.drawable.wine_title else R.drawable.w98_title)
+            views.setImageViewBitmap(R.id.w98_caption, pixelText(context, "CD Player", Color.WHITE, title, theme == "xp"))
+            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:", font = body))
+            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:", font = body))
+            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>", font = body))
+            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>", font = body))
             val artist = noti?.extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() ?: ""
             val track = noti?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
                 ?: if (sharedPref.getBoolean("permission_granted", false)) "No media playing" else "Tap to fix permissions"
-            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist))
-            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track))
+            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist, font = body))
+            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track, font = body))
             views.setOnClickPendingIntent(R.id.back_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PREVIOUS))
             views.setOnClickPendingIntent(R.id.next_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_NEXT))
             views.setOnClickPendingIntent(R.id.play_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
@@ -141,18 +148,25 @@ class MusicWidgetProvider : AppWidgetProvider() {
     }
 
     // Dibuja el texto sin suavizado al tamaño nativo (11 px) y lo agranda por un factor entero
-    private fun pixelText(context: Context, text: String, color: Int = Color.BLACK, font: Int = R.font.w98_regular): Bitmap {
+    private fun pixelText(context: Context, text: String, color: Int = Color.BLACK, font: Int = R.font.w98_regular, shadow: Boolean = false): Bitmap {
         val paint = Paint()
         paint.isAntiAlias = false
         paint.typeface = context.resources.getFont(font)
         paint.textSize = 11f
         paint.color = color
+        paint.hinting = Paint.HINTING_ON
         val clipped = text.take(48)
         val metrics = paint.fontMetricsInt
-        val width = maxOf(1, ceil(paint.measureText(clipped)).toInt())
+        val width = maxOf(1, ceil(paint.measureText(clipped)).toInt()) + 1
         val height = metrics.bottom - metrics.top
         val small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        Canvas(small).drawText(clipped, 0f, -metrics.top.toFloat(), paint)
+        val canvas = Canvas(small)
+        if (shadow) {
+            paint.color = Color.rgb(10, 24, 131)
+            canvas.drawText(clipped, 1f, 1f - metrics.top, paint)
+            paint.color = color
+        }
+        canvas.drawText(clipped, 0f, -metrics.top.toFloat(), paint)
         val display = context.resources.displayMetrics
         val factor = maxOf(2, (display.density * 1.2f).roundToInt())
         val big = Bitmap.createScaledBitmap(small, width * factor, height * factor, false)
@@ -207,7 +221,7 @@ class MusicWidgetProvider : AppWidgetProvider() {
         )
 
 
-        if (views.layoutId == R.layout.music_widget) views.setOnClickPendingIntent(
+        if (sizeMin(views, 4)) views.setOnClickPendingIntent(
             R.id.settings_button,
             openSettingsPendingIntent
         )
@@ -339,10 +353,10 @@ class MusicWidgetProvider : AppWidgetProvider() {
     }
 
     fun sizeMin(view: RemoteViews, min: Int): Boolean {
-        if (min == 4) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget)
-        if (min == 3) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_size_3)
-        if (min == 2) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2)
-        if (min == 1) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2 || view.layoutId == R.layout.music_widget_size_1)
+        if (min == 4) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp)
+        if (min == 3) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp || view.layoutId == R.layout.music_widget_size_3)
+        if (min == 2) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2)
+        if (min == 1) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2 || view.layoutId == R.layout.music_widget_size_1)
         return false
     }
 }

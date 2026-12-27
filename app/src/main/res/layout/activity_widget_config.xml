@@ -102,6 +102,15 @@
             android:textColor="?attr/colorPrimaryVariant"
             android:paddingTop="20dp" />
 
+        <RadioGroup
+            android:id="@+id/setting_theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/theme_win98" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Windows 98" android:textColor="?attr/appTextColor" />
+            <RadioButton android:id="@+id/theme_wine" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Windows 98 Wine" android:textColor="?attr/appTextColor" />
+            <RadioButton android:id="@+id/theme_xp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Windows XP Luna" android:textColor="?attr/appTextColor" />
+        </RadioGroup>
+
         <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/setting_settings_icon"
             android:layout_width="match_parent"

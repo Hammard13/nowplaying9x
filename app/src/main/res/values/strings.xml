@@ -12,11 +12,10 @@
     <string name="configure_widget_header_text">Configure Widget</string>
     <string name="permission_button_text">Grant Permission</string>
     <string name="default_app_header_text">Default Music App</string>
-    <string name="default_app_explainer_text">Tap to choose which app to open when you tap on the widget and no music is playing. For large widgets, you can still get back to this menu with the icon in the lower right corner.</string>
+    <string name="default_app_explainer_text">Tap to choose which app to open when you tap on the widget and no music is playing. You can get back to this menu with the maximize button.</string>
     <string name="large_widgets_header_text">Large Widgets</string>
-    <string name="show_settings_icon_switch_text">Show settings icon in the lower-right corner</string>
+    <string name="show_settings_icon_switch_text">Show the maximize button (opens settings)</string>
     <string name="appearance_header_text">Appearance</string>
-    <string name="rounded_corners_switch_text">Enable rounded corners for the album artwork</string>
     <string name="hide_widget_switch_text">Hide the widget when no media is playing</string>
     <string name="reduce_stuttering_header_text">Reduce Stuttering</string>
     <string name="reduce_stuttering_explainer_text">If the widget is flickering when the song changes, this may help. It adds a slight delay before updating the widget.</string>

@@ -169,24 +169,13 @@ class MusicWidgetProvider : AppWidgetProvider() {
 
         // Load preferences
         var settingsIcon = true
-        var roundedCorners = true
         var hideEmptyWidget = false
-        var updateWhenPaused = true
-        var oneLineOnly = false
 
         settingsIcon = sharedPref.getBoolean("setting_settings_icon_$appWidgetId", settingsIcon)
-        roundedCorners = sharedPref.getBoolean("setting_rounded_corners_$appWidgetId", roundedCorners)
         hideEmptyWidget = sharedPref.getBoolean("setting_hide_empty_widget_$appWidgetId", hideEmptyWidget)
-        updateWhenPaused = sharedPref.getBoolean("setting_update_paused_$appWidgetId", updateWhenPaused)
-        oneLineOnly = sharedPref.getBoolean("setting_one_line_only_$appWidgetId", oneLineOnly)
 
         var permissionGranted = sharedPref.getBoolean("permission_granted", false)
 
-        if (!updateWhenPaused && hideLatestNotification) {
-            Log.i("MW", "Unsafe to update: ${latestNotification?.tickerText}")
-            return
-        }
-        // Rounded corners setting
         // Settings icon setting
         if (sizeMin(views, 4)) views.setViewVisibility(R.id.settings_button, if (settingsIcon) View.VISIBLE else View.GONE)
 
@@ -283,7 +272,6 @@ class MusicWidgetProvider : AppWidgetProvider() {
                     "$title"
                 )
                 views.setTextViewText(R.id.subtitleText, "$subtext")
-                views.setInt(R.id.titleText, "setMaxLines", if (oneLineOnly) 1 else 2)
             }
 
             if (playPauseIntent != null) views.setOnClickPendingIntent(

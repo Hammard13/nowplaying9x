@@ -21,11 +21,8 @@ class WidgetConfigActivity : AppCompatActivity() {
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
     private var settingsIconSwitch: SwitchMaterial? = null
-    private var roundedCornersSwitch: SwitchMaterial? = null
     private var reduceStutteringSwitch: SwitchMaterial? = null
     private var hideEmptyWidgetSwitch: SwitchMaterial? = null
-    private var updatePausedSwitch: SwitchMaterial? = null
-    private var oneLineOnlySwitch: SwitchMaterial? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,11 +46,8 @@ class WidgetConfigActivity : AppCompatActivity() {
         if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID) finish()
 
         settingsIconSwitch = findViewById(R.id.setting_settings_icon)
-        roundedCornersSwitch = findViewById(R.id.setting_rounded_corners)
         reduceStutteringSwitch = findViewById(R.id.setting_reduce_stuttering)
         hideEmptyWidgetSwitch = findViewById(R.id.setting_hide_empty_widget)
-        updatePausedSwitch = findViewById(R.id.setting_update_paused)
-        oneLineOnlySwitch = findViewById(R.id.setting_one_line_only)
 
         val grantPermissionButton = findViewById<Button>(R.id.permission_grant_button)
 
@@ -66,11 +60,8 @@ class WidgetConfigActivity : AppCompatActivity() {
             )
 
         settingsIconSwitch?.isChecked = sharedPref.getBoolean("setting_settings_icon_$widgetId", true)
-        roundedCornersSwitch?.isChecked = sharedPref.getBoolean("setting_rounded_corners_$widgetId", true)
         reduceStutteringSwitch?.isChecked = sharedPref.getBoolean("setting_reduce_stuttering_$widgetId", true)
         hideEmptyWidgetSwitch?.isChecked = sharedPref.getBoolean("setting_hide_empty_widget_$widgetId", false)
-        updatePausedSwitch?.isChecked = !sharedPref.getBoolean("setting_update_paused_$widgetId", false)
-        oneLineOnlySwitch?.isChecked = sharedPref.getBoolean("setting_one_line_only_$widgetId", false)
 
         grantPermissionButton.visibility = if (sharedPref.getBoolean("permission_granted", false)) View.GONE else View.VISIBLE
     }
@@ -80,11 +71,8 @@ class WidgetConfigActivity : AppCompatActivity() {
         val sharedPref = getSharedPreferences(getString(R.string.config_file), Context.MODE_PRIVATE) ?: return
         with (sharedPref.edit()) {
             putBoolean("setting_settings_icon_$widgetId", settingsIconSwitch!!.isChecked)
-            putBoolean("setting_rounded_corners_$widgetId", roundedCornersSwitch!!.isChecked)
             putBoolean("setting_reduce_stuttering_$widgetId", reduceStutteringSwitch!!.isChecked)
             putBoolean("setting_hide_empty_widget_$widgetId", hideEmptyWidgetSwitch!!.isChecked)
-            putBoolean("setting_update_paused_$widgetId", !(updatePausedSwitch!!.isChecked))
-            putBoolean("setting_one_line_only_$widgetId", oneLineOnlySwitch!!.isChecked)
             apply()
         }
 

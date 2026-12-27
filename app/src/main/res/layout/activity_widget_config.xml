@@ -118,31 +118,10 @@
             android:textColor="?attr/colorPrimaryVariant" /> -->
 
         <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/setting_rounded_corners"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/rounded_corners_switch_text"
-            android:textColor="?attr/appTextColor" />
-
-        <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/setting_hide_empty_widget"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/hide_widget_switch_text"
-            android:textColor="?attr/appTextColor" />
-
-        <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/setting_update_paused"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Don't update the widget with paused media"
-            android:textColor="?attr/appTextColor" />
-
-        <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/setting_one_line_only"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Limit the song title to only one line"
             android:textColor="?attr/appTextColor" />
 
         <TextView

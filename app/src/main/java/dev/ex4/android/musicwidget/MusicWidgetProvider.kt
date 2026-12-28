@@ -155,26 +155,30 @@ open class MusicWidgetProvider : AppWidgetProvider() {
     // Dibuja el texto sin suavizado al tamaño nativo (11 px) y lo agranda por un factor entero
     private fun pixelText(context: Context, text: String, color: Int = Color.BLACK, font: Int = R.font.w98_regular, shadow: Boolean = false): Bitmap {
         val paint = Paint()
-        paint.isAntiAlias = false
+        // XP suaviza el texto: Tahoma se dibuja al tamaño final; 98 sigue pixelado
+        val smooth = font == R.font.xp_tahoma || font == R.font.xp_tahoma_bold
+        val display = context.resources.displayMetrics
+        val factor = maxOf(2, (display.density * 1.2f).roundToInt())
+        val drawn = if (smooth) factor else 1
+        val scale = if (smooth) 1 else factor
+        paint.isAntiAlias = smooth
         paint.typeface = context.resources.getFont(font)
-        paint.textSize = 11f
+        paint.textSize = 11f * drawn
         paint.color = color
-        paint.hinting = Paint.HINTING_ON
+        paint.hinting = if (smooth) Paint.HINTING_OFF else Paint.HINTING_ON
         val clipped = text.take(48)
         val metrics = paint.fontMetricsInt
-        val width = maxOf(1, ceil(paint.measureText(clipped)).toInt()) + 1
+        val width = maxOf(1, ceil(paint.measureText(clipped)).toInt()) + drawn
         val height = metrics.bottom - metrics.top
         val small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(small)
         if (shadow) {
             paint.color = Color.rgb(10, 24, 131)
-            canvas.drawText(clipped, 1f, 1f - metrics.top, paint)
+            canvas.drawText(clipped, drawn.toFloat(), drawn.toFloat() - metrics.top, paint)
             paint.color = color
         }
         canvas.drawText(clipped, 0f, -metrics.top.toFloat(), paint)
-        val display = context.resources.displayMetrics
-        val factor = maxOf(2, (display.density * 1.2f).roundToInt())
-        val big = Bitmap.createScaledBitmap(small, width * factor, height * factor, false)
+        val big = Bitmap.createScaledBitmap(small, width * scale, height * scale, false)
         big.density = display.densityDpi
         return big
     }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/music_widget_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/olive_window" android:padding="0dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="22dp" android:id="@+id/w98_titlebar" android:gravity="center_vertical" android:paddingLeft="6dp" android:paddingRight="5dp" android:paddingTop="0dp" android:paddingBottom="0dp">
+<ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/xp_cd"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="4dp"><ImageView android:id="@+id/w98_caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="matrix" /></LinearLayout>
+<ImageView android:id="@+id/w98_min_box" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="2dp" android:src="@drawable/olive_min" android:scaleType="fitXY"/><ImageView android:id="@+id/settings_button" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="2dp" android:src="@drawable/olive_max" android:scaleType="fitXY"/><ImageView android:id="@+id/w98_close_box" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="2dp" android:src="@drawable/olive_close" android:scaleType="fitXY"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="9dp" android:paddingTop="6dp" android:paddingBottom="9dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/musicThumbnail" android:layout_width="90dp" android:layout_height="90dp" android:background="#000000" android:scaleType="centerCrop" android:contentDescription="Album artwork"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="26dp" android:layout_marginBottom="4dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_lbl_artist" android:layout_width="44dp" android:layout_height="wrap_content" android:scaleType="matrix" />
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/olive_field" android:padding="3dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_artist" android:layout_width="0dp" android:layout_height="wrap_content" android:scaleType="matrix" android:layout_weight="1"/><TextView android:id="@+id/subtitleText" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<ImageView android:id="@+id/w98_drive1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="matrix" android:paddingHorizontal="3dp"/>
+<ImageView android:layout_width="16dp" android:layout_height="match_parent" android:background="@drawable/olive_combo" android:src="@drawable/olive_chevron" android:scaleType="center"/>
+</LinearLayout></LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="26dp" android:layout_marginBottom="4dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_lbl_track" android:layout_width="44dp" android:layout_height="wrap_content" android:scaleType="matrix" />
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/olive_field" android:padding="3dp" android:gravity="center_vertical">
+<ImageView android:id="@+id/w98_track" android:layout_width="0dp" android:layout_height="wrap_content" android:scaleType="matrix" android:layout_weight="1"/><TextView android:id="@+id/titleText" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<ImageView android:id="@+id/w98_drive2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="matrix" android:paddingHorizontal="3dp"/>
+<ImageView android:layout_width="16dp" android:layout_height="match_parent" android:background="@drawable/olive_combo" android:src="@drawable/olive_chevron" android:scaleType="center"/>
+</LinearLayout></LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<ImageButton android:id="@+id/back_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/olive_button" android:src="@drawable/w98_prev" android:scaleType="center" android:padding="0dp" android:contentDescription="Previous"/>
+<ImageButton android:id="@+id/next_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/olive_button" android:src="@drawable/w98_next" android:scaleType="center" android:padding="0dp" android:contentDescription="Next"/>
+<ImageButton android:id="@+id/play_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/olive_button" android:src="@drawable/w98_play" android:scaleType="center" android:padding="0dp" android:contentDescription="Play/pause"/>
+<ImageButton android:id="@+id/w98_stop_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/olive_button" android:src="@drawable/w98_stop" android:scaleType="center" android:padding="0dp" android:contentDescription="Stop"/>
+<ImageButton android:id="@+id/w98_rec_button" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:background="@drawable/olive_button" android:src="@drawable/w98_rec" android:scaleType="center" android:padding="0dp" android:contentDescription="Record"/>
+</LinearLayout>
+</LinearLayout></LinearLayout></LinearLayout></FrameLayout>

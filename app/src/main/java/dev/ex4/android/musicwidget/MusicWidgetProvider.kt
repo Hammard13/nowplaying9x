@@ -91,6 +91,9 @@ open class MusicWidgetProvider : AppWidgetProvider() {
             val theme = when (appWidgetManager.getAppWidgetInfo(appWidgetId)?.provider?.className) {
                 WineWidgetProvider::class.java.name -> "wine"
                 XpWidgetProvider::class.java.name -> "xp"
+                OliveWidgetProvider::class.java.name -> "olive"
+                SilverWidgetProvider::class.java.name -> "silver"
+                ContrastWidgetProvider::class.java.name -> "contrast"
                 else -> "win98"
             }
 
@@ -98,7 +101,13 @@ open class MusicWidgetProvider : AppWidgetProvider() {
             val tinyView = RemoteViews(context.packageName, R.layout.music_widget_size_1)
             val smallView = RemoteViews(context.packageName, R.layout.music_widget_size_2)
             val mediumView = RemoteViews(context.packageName, R.layout.music_widget_size_3)
-            val largeView = RemoteViews(context.packageName, if (theme == "xp") R.layout.music_widget_xp else R.layout.music_widget)
+            val largeView = RemoteViews(context.packageName, when (theme) {
+                "xp" -> R.layout.music_widget_xp
+                "olive" -> R.layout.music_widget_olive
+                "silver" -> R.layout.music_widget_silver
+                "contrast" -> R.layout.music_widget_contrast
+                else -> R.layout.music_widget
+            })
             val xlView = RemoteViews(context.packageName, R.layout.music_widget_size_5)
 
             updateData(context, tinyView, noti, sharedPref, appWidgetId)
@@ -108,21 +117,24 @@ open class MusicWidgetProvider : AppWidgetProvider() {
             updateData(context, xlView, noti, sharedPref, appWidgetId)
 
             val views = largeView
-            // Tahoma solo para el tema XP
-            val body = if (theme == "xp") R.font.xp_tahoma else R.font.w98_regular
-            val title = if (theme == "xp") R.font.xp_tahoma_bold else R.font.w98_bold
-            if (theme != "xp") views.setInt(R.id.w98_titlebar, "setBackgroundResource",
+            // Tahoma solo para los temas XP
+            val luna = theme == "xp" || theme == "olive" || theme == "silver"
+            val ink = if (theme == "contrast") Color.WHITE else Color.BLACK
+            val body = if (luna) R.font.xp_tahoma else R.font.w98_regular
+            val title = if (luna) R.font.xp_tahoma_bold else R.font.w98_bold
+            if (theme == "win98" || theme == "wine") views.setInt(R.id.w98_titlebar, "setBackgroundResource",
                 if (theme == "wine") R.drawable.wine_title else R.drawable.w98_title)
-            views.setImageViewBitmap(R.id.w98_caption, pixelText(context, "CD Player", Color.WHITE, title, theme == "xp"))
-            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:", font = body))
-            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:", font = body))
-            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>", font = body))
-            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>", font = body))
+            views.setImageViewBitmap(R.id.w98_caption, pixelText(context, "CD Player", if (theme == "silver") Color.rgb(20, 20, 40) else Color.WHITE, title,
+                theme == "xp" || theme == "olive", if (theme == "olive") Color.rgb(63, 80, 16) else Color.rgb(10, 24, 131)))
+            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:", ink, body))
+            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:", ink, body))
+            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>", ink, body))
+            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>", ink, body))
             val artist = noti?.extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() ?: ""
             val track = noti?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
                 ?: if (sharedPref.getBoolean("permission_granted", false)) "No media playing" else "Tap to fix permissions"
-            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist, font = body))
-            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track, font = body))
+            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist, ink, body))
+            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track, ink, body))
             views.setOnClickPendingIntent(R.id.back_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PREVIOUS))
             views.setOnClickPendingIntent(R.id.next_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_NEXT))
             views.setOnClickPendingIntent(R.id.play_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
@@ -153,7 +165,7 @@ open class MusicWidgetProvider : AppWidgetProvider() {
     }
 
     // Dibuja el texto sin suavizado al tamaño nativo (11 px) y lo agranda por un factor entero
-    private fun pixelText(context: Context, text: String, color: Int = Color.BLACK, font: Int = R.font.w98_regular, shadow: Boolean = false): Bitmap {
+    private fun pixelText(context: Context, text: String, color: Int = Color.BLACK, font: Int = R.font.w98_regular, shadow: Boolean = false, shadowColor: Int = Color.BLACK): Bitmap {
         val paint = Paint()
         // XP suaviza el texto: Tahoma se dibuja al tamaño final; 98 sigue pixelado
         val smooth = font == R.font.xp_tahoma || font == R.font.xp_tahoma_bold
@@ -173,7 +185,7 @@ open class MusicWidgetProvider : AppWidgetProvider() {
         val small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(small)
         if (shadow) {
-            paint.color = Color.rgb(10, 24, 131)
+            paint.color = shadowColor
             canvas.drawText(clipped, drawn.toFloat(), drawn.toFloat() - metrics.top, paint)
             paint.color = color
         }
@@ -348,7 +360,8 @@ open class MusicWidgetProvider : AppWidgetProvider() {
     companion object {
         fun allWidgetIds(context: Context): IntArray {
             val manager = AppWidgetManager.getInstance(context)
-            return listOf(MusicWidgetProvider::class.java, WineWidgetProvider::class.java, XpWidgetProvider::class.java)
+            return listOf(MusicWidgetProvider::class.java, WineWidgetProvider::class.java, XpWidgetProvider::class.java,
+                OliveWidgetProvider::class.java, SilverWidgetProvider::class.java, ContrastWidgetProvider::class.java)
                 .flatMap { manager.getAppWidgetIds(ComponentName(context, it)).toList() }.toIntArray()
         }
 
@@ -367,14 +380,20 @@ open class MusicWidgetProvider : AppWidgetProvider() {
         }
     }
 
+    private val themedLayouts
+        get() = listOf(R.layout.music_widget_xp, R.layout.music_widget_olive, R.layout.music_widget_silver, R.layout.music_widget_contrast)
+
     fun sizeMin(view: RemoteViews, min: Int): Boolean {
-        if (min == 4) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp)
-        if (min == 3) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp || view.layoutId == R.layout.music_widget_size_3)
-        if (min == 2) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2)
-        if (min == 1) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId == R.layout.music_widget_xp || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2 || view.layoutId == R.layout.music_widget_size_1)
+        if (min == 4) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId in themedLayouts)
+        if (min == 3) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId in themedLayouts || view.layoutId == R.layout.music_widget_size_3)
+        if (min == 2) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId in themedLayouts || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2)
+        if (min == 1) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId in themedLayouts || view.layoutId == R.layout.music_widget_size_3 || view.layoutId == R.layout.music_widget_size_2 || view.layoutId == R.layout.music_widget_size_1)
         return false
     }
 }
 
 class WineWidgetProvider : MusicWidgetProvider()
 class XpWidgetProvider : MusicWidgetProvider()
+class OliveWidgetProvider : MusicWidgetProvider()
+class SilverWidgetProvider : MusicWidgetProvider()
+class ContrastWidgetProvider : MusicWidgetProvider()

@@ -78,6 +78,45 @@
                 android:resource="@xml/xp_widget_info" />
         </receiver>
 
+        <receiver
+            android:name=".OliveWidgetProvider"
+            android:exported="true"
+            android:label="Windows XP Olive">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/olive_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".SilverWidgetProvider"
+            android:exported="true"
+            android:label="Windows XP Silver">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/silver_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".ContrastWidgetProvider"
+            android:exported="true"
+            android:label="High Contrast">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/contrast_widget_info" />
+        </receiver>
+
         <service
             android:name=".MusicNotiListener"
             android:exported="false"

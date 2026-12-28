@@ -66,11 +66,7 @@ class AppPickerActivity : AppCompatActivity() {
         if (MusicNotiListener.latestNotification == null) {
             val intent = Intent(this, MusicWidgetProvider::class.java)
             intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-            val ids = AppWidgetManager.getInstance(application).getAppWidgetIds(
-                ComponentName(
-                    applicationContext, MusicWidgetProvider::class.java
-                )
-            )
+            val ids = MusicWidgetProvider.allWidgetIds(application)
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
             sendBroadcast(intent)
         }

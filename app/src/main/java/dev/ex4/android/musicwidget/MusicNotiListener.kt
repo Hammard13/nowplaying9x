@@ -65,9 +65,7 @@ class MusicNotiListener : NotificationListenerService() {
     private fun reloadWidget(notificationObject: Notification?, timestamp: Long, hideLatestNotification: Boolean) {
         val intent = Intent(this, MusicWidgetProvider::class.java)
         intent.action = getString(R.string.widget_update_intent)
-        val ids = AppWidgetManager.getInstance(application).getAppWidgetIds(ComponentName(
-            applicationContext, MusicWidgetProvider::class.java
-        ))
+        val ids = MusicWidgetProvider.allWidgetIds(application)
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
         intent.putExtra("notificationObject", notificationObject)
         intent.putExtra("notificationTime", timestamp)

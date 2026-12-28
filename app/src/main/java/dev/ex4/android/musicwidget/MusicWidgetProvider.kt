@@ -29,7 +29,7 @@ import android.service.notification.StatusBarNotification
 import android.view.View
 
 
-class MusicWidgetProvider : AppWidgetProvider() {
+open class MusicWidgetProvider : AppWidgetProvider() {
 
 
     override fun onReceive(context: Context?, intent: Intent?) {
@@ -87,7 +87,12 @@ class MusicWidgetProvider : AppWidgetProvider() {
             // Al recargar desde ajustes no llega la notificación: usar la última conocida
             val noti = latestNotification ?: MusicNotiListener.latestNotification
             val notiTime = if (latestNotification != null) latestTimestamp else MusicNotiListener.latestTimestamp
-            val theme = sharedPref.getString("setting_theme_$appWidgetId", "win98")
+            // El tema depende de cuál de los tres widgets se agregó
+            val theme = when (appWidgetManager.getAppWidgetInfo(appWidgetId)?.provider?.className) {
+                WineWidgetProvider::class.java.name -> "wine"
+                XpWidgetProvider::class.java.name -> "xp"
+                else -> "win98"
+            }
 
             // Update layout
             val tinyView = RemoteViews(context.packageName, R.layout.music_widget_size_1)
@@ -199,9 +204,9 @@ class MusicWidgetProvider : AppWidgetProvider() {
         val openSettingsPendingIntent =
             PendingIntent.getActivity(
                 context,
-                0,
+                appWidgetId,
                 openSettingsIntent,
-                PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
 
         var openDefaultAppIntent = openSettingsIntent
@@ -337,6 +342,12 @@ class MusicWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
+        fun allWidgetIds(context: Context): IntArray {
+            val manager = AppWidgetManager.getInstance(context)
+            return listOf(MusicWidgetProvider::class.java, WineWidgetProvider::class.java, XpWidgetProvider::class.java)
+                .flatMap { manager.getAppWidgetIds(ComponentName(context, it)).toList() }.toIntArray()
+        }
+
         @JvmStatic
         fun isPaused(noti: Notification): Boolean {
             for (action in noti.actions ?: emptyArray()) {
@@ -360,3 +371,6 @@ class MusicWidgetProvider : AppWidgetProvider() {
         return false
     }
 }
+
+class WineWidgetProvider : MusicWidgetProvider()
+class XpWidgetProvider : MusicWidgetProvider()

@@ -41,7 +41,8 @@
 
         <receiver
             android:name=".MusicWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:label="Windows 98">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -49,6 +50,32 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/music_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WineWidgetProvider"
+            android:exported="true"
+            android:label="Windows 98 Wine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/wine_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".XpWidgetProvider"
+            android:exported="true"
+            android:label="Windows XP Luna">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/xp_widget_info" />
         </receiver>
 
         <service

@@ -52,8 +52,6 @@ class WidgetConfigActivity : AppCompatActivity() {
         val grantPermissionButton = findViewById<Button>(R.id.permission_grant_button)
 
 
-        val themeGroup = findViewById<android.widget.RadioGroup>(R.id.setting_theme)
-
         // Put existing values
         val sharedPref =
             applicationContext.getSharedPreferences(
@@ -61,11 +59,6 @@ class WidgetConfigActivity : AppCompatActivity() {
                 Context.MODE_PRIVATE
             )
 
-        themeGroup.check(when (sharedPref.getString("setting_theme_$widgetId", "win98")) {
-            "wine" -> R.id.theme_wine
-            "xp" -> R.id.theme_xp
-            else -> R.id.theme_win98
-        })
         settingsIconSwitch?.isChecked = sharedPref.getBoolean("setting_settings_icon_$widgetId", true)
         reduceStutteringSwitch?.isChecked = sharedPref.getBoolean("setting_reduce_stuttering_$widgetId", true)
         hideEmptyWidgetSwitch?.isChecked = sharedPref.getBoolean("setting_hide_empty_widget_$widgetId", false)
@@ -77,12 +70,6 @@ class WidgetConfigActivity : AppCompatActivity() {
         // Save preferences
         val sharedPref = getSharedPreferences(getString(R.string.config_file), Context.MODE_PRIVATE) ?: return
         with (sharedPref.edit()) {
-            val checked = findViewById<android.widget.RadioGroup>(R.id.setting_theme).checkedRadioButtonId
-            putString("setting_theme_$widgetId", when (checked) {
-                R.id.theme_wine -> "wine"
-                R.id.theme_xp -> "xp"
-                else -> "win98"
-            })
             putBoolean("setting_settings_icon_$widgetId", settingsIconSwitch!!.isChecked)
             putBoolean("setting_reduce_stuttering_$widgetId", reduceStutteringSwitch!!.isChecked)
             putBoolean("setting_hide_empty_widget_$widgetId", hideEmptyWidgetSwitch!!.isChecked)
@@ -92,9 +79,7 @@ class WidgetConfigActivity : AppCompatActivity() {
         // Reload widget
         val intent = Intent(this, MusicWidgetProvider::class.java)
         intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-        val ids = AppWidgetManager.getInstance(application).getAppWidgetIds(
-            ComponentName(
-            applicationContext, MusicWidgetProvider::class.java))
+        val ids = MusicWidgetProvider.allWidgetIds(application)
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
         sendBroadcast(intent)
 
@@ -141,11 +126,7 @@ class WidgetConfigActivity : AppCompatActivity() {
     private fun reloadWidget() {
         val intent = Intent(this, MusicWidgetProvider::class.java)
         intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-        val ids = AppWidgetManager.getInstance(application).getAppWidgetIds(
-            ComponentName(
-                applicationContext, MusicWidgetProvider::class.java
-            )
-        )
+        val ids = MusicWidgetProvider.allWidgetIds(application)
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
         sendBroadcast(intent)
     }

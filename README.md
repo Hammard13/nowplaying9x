@@ -4,18 +4,40 @@
 
 An Android widget styled after the **Windows 9x CD Player**. It controls whatever is playing on your phone.
 
-<img src="docs/cdplayer1.png" width="420" alt="Widget 1">
-<img src="docs/cdplayer2.png" width="420" alt="Widget 2">
-<img src="docs/cdplayer3.png" width="420" alt="Widget 3">
-<img src="docs/cdplayer4.png" width="420" alt="Widget 4">
-<img src="docs/cdplayer5.png" width="420" alt="Widget 5">
-<img src="docs/cdplayer6.png" width="420" alt="Widget 6">
-
 ## Themes
-Each one is a separate widget: **Windows 98**, **Windows 98 Wine**, **Windows XP Luna**, **XP Olive** and **XP Silver**.
+Each theme is a separate widget.
+
+### Windows 98 theme
+
+<img src="docs/win98.png" width="420" alt="Windows 98">
+
+### Windows 98 Wine theme
+
+<img src="docs/wine.png" width="420" alt="Windows 98 Wine">
+
+### Windows XP Luna theme
+
+<img src="docs/xp.png" width="420" alt="Windows XP Luna">
+
+### XP Olive theme
+
+<img src="docs/olive.png" width="420" alt="XP Olive">
+
+### XP Silver theme
+
+<img src="docs/silver.png" width="420" alt="XP Silver">
+
+### Choosing a theme
+The theme is picked from the widget menu, not inside the app:
+
+1. Long press an empty spot on the home screen.
+2. Tap **Widgets** and open **NowPlaying9x**.
+3. Swipe to the theme you want and add it.
+
+You can have several themes at once. To switch, remove the widget and add another one.
 
 ## Features
-- Album art, artist and track with pixelated text
+- Album art, artist and track (pixelated text on 98, smooth Tahoma on XP)
 - Previous, next, play/pause and stop buttons
 - The maximize button opens the settings
 - Minimize, close and record are decorative
@@ -36,8 +58,8 @@ On One UI the corners may look rounded, because the launcher clips them.
 - Changes in this fork (December 2026): Win98 design, pixelated text, media key controls and icon.
 - Built with help from [Claude](https://claude.ai) (Anthropic).
 - [MS W98 UI font](docs/fuente-MSW98UI.md): a conversion of Microsoft's MS Sans Serif, by Lev Leontev and martyr.
-- [Tahoma from Wine](docs/fuente-Tahoma-Wine.md) for the XP Luna theme, under the LGPL.
-- The CD icon and visual style come from Windows 98 and belong to Microsoft. This project is not affiliated with Microsoft.
+- [Tahoma from Wine](docs/fuente-Tahoma-Wine.md) for the XP themes, under the LGPL.
+- The CD icon and visual style come from Windows 98 and XP and belong to Microsoft. This project is not affiliated with Microsoft.
 
 ## License
 The code is under [GPL-3.0](LICENSE), like the original. The font and icon are not covered by that license and belong to their owners.

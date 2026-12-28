@@ -11,6 +11,9 @@ Widget de Android con la pinta del **CD Player de Windows 9x**. Controla lo que 
 <img src="docs/cdplayer5.png" width="420" alt="Widget 5">
 <img src="docs/cdplayer6.png" width="420" alt="Widget 6">
 
+## Temas
+Cada uno es un widget aparte: **Windows 98**, **Windows 98 Wine**, **Windows XP Luna**, **XP Olive** y **XP Silver**.
+
 ## Qué hace
 - Carátula, artista y canción con texto pixelado
 - Botones de anterior, siguiente, play/pausa y stop

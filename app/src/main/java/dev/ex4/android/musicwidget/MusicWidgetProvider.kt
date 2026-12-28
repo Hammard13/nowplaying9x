@@ -93,7 +93,6 @@ open class MusicWidgetProvider : AppWidgetProvider() {
                 XpWidgetProvider::class.java.name -> "xp"
                 OliveWidgetProvider::class.java.name -> "olive"
                 SilverWidgetProvider::class.java.name -> "silver"
-                ContrastWidgetProvider::class.java.name -> "contrast"
                 else -> "win98"
             }
 
@@ -105,7 +104,6 @@ open class MusicWidgetProvider : AppWidgetProvider() {
                 "xp" -> R.layout.music_widget_xp
                 "olive" -> R.layout.music_widget_olive
                 "silver" -> R.layout.music_widget_silver
-                "contrast" -> R.layout.music_widget_contrast
                 else -> R.layout.music_widget
             })
             val xlView = RemoteViews(context.packageName, R.layout.music_widget_size_5)
@@ -119,22 +117,21 @@ open class MusicWidgetProvider : AppWidgetProvider() {
             val views = largeView
             // Tahoma solo para los temas XP
             val luna = theme == "xp" || theme == "olive" || theme == "silver"
-            val ink = if (theme == "contrast") Color.WHITE else Color.BLACK
             val body = if (luna) R.font.xp_tahoma else R.font.w98_regular
             val title = if (luna) R.font.xp_tahoma_bold else R.font.w98_bold
             if (theme == "win98" || theme == "wine") views.setInt(R.id.w98_titlebar, "setBackgroundResource",
                 if (theme == "wine") R.drawable.wine_title else R.drawable.w98_title)
             views.setImageViewBitmap(R.id.w98_caption, pixelText(context, "CD Player", if (theme == "silver") Color.rgb(20, 20, 40) else Color.WHITE, title,
                 theme == "xp" || theme == "olive", if (theme == "olive") Color.rgb(63, 80, 16) else Color.rgb(10, 24, 131)))
-            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:", ink, body))
-            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:", ink, body))
-            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>", ink, body))
-            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>", ink, body))
+            views.setImageViewBitmap(R.id.w98_lbl_artist, pixelText(context, "Artist:", font = body))
+            views.setImageViewBitmap(R.id.w98_lbl_track, pixelText(context, "Track:", font = body))
+            views.setImageViewBitmap(R.id.w98_drive1, pixelText(context, "<D:>", font = body))
+            views.setImageViewBitmap(R.id.w98_drive2, pixelText(context, "<D:>", font = body))
             val artist = noti?.extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() ?: ""
             val track = noti?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
                 ?: if (sharedPref.getBoolean("permission_granted", false)) "No media playing" else "Tap to fix permissions"
-            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist, ink, body))
-            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track, ink, body))
+            views.setImageViewBitmap(R.id.w98_artist, pixelText(context, artist, font = body))
+            views.setImageViewBitmap(R.id.w98_track, pixelText(context, track, font = body))
             views.setOnClickPendingIntent(R.id.back_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PREVIOUS))
             views.setOnClickPendingIntent(R.id.next_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_NEXT))
             views.setOnClickPendingIntent(R.id.play_button, mediaKey(context, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
@@ -361,7 +358,7 @@ open class MusicWidgetProvider : AppWidgetProvider() {
         fun allWidgetIds(context: Context): IntArray {
             val manager = AppWidgetManager.getInstance(context)
             return listOf(MusicWidgetProvider::class.java, WineWidgetProvider::class.java, XpWidgetProvider::class.java,
-                OliveWidgetProvider::class.java, SilverWidgetProvider::class.java, ContrastWidgetProvider::class.java)
+                OliveWidgetProvider::class.java, SilverWidgetProvider::class.java)
                 .flatMap { manager.getAppWidgetIds(ComponentName(context, it)).toList() }.toIntArray()
         }
 
@@ -381,7 +378,7 @@ open class MusicWidgetProvider : AppWidgetProvider() {
     }
 
     private val themedLayouts
-        get() = listOf(R.layout.music_widget_xp, R.layout.music_widget_olive, R.layout.music_widget_silver, R.layout.music_widget_contrast)
+        get() = listOf(R.layout.music_widget_xp, R.layout.music_widget_olive, R.layout.music_widget_silver)
 
     fun sizeMin(view: RemoteViews, min: Int): Boolean {
         if (min == 4) return (view.layoutId == R.layout.music_widget_size_5 || view.layoutId == R.layout.music_widget || view.layoutId in themedLayouts)
@@ -396,4 +393,3 @@ class WineWidgetProvider : MusicWidgetProvider()
 class XpWidgetProvider : MusicWidgetProvider()
 class OliveWidgetProvider : MusicWidgetProvider()
 class SilverWidgetProvider : MusicWidgetProvider()
-class ContrastWidgetProvider : MusicWidgetProvider()
